@@ -2,6 +2,7 @@ package mysql.hibernate.entity.user
 
 import commands.Category
 import constants.Language
+import core.MainLogger
 import core.Program
 import core.ShardManager
 import core.TextManager
@@ -67,6 +68,7 @@ class FisheryDmReminderEntity(
                 commitTransaction()
             }
         } catch (e: Throwable) {
+            MainLogger.get().error("Fishery dm reminder failed (user id: {}; type: {})", hibernateEntity.userId, type.name, e)
             beginTransaction()
             if (Program.publicInstance()) {
                 dmsOpenForPublicInstance = false
